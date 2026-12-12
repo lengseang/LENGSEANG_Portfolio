@@ -118,7 +118,7 @@ export const personalInfo = {
   telegram: 'https://t.me/LegendOfLeng',
   resumeUrl: '/Khem_Seangleng_CV.pdf',
   shortBio:
-    "I'm Leng, a full-stack developer with production experience building secure admin systems with role-based access. I work with Next.js, Nuxt, React and NestJS, with a focus on clean architecture, access control and API design. I took the NeuralShield IVS front end from prototype to launch, and I built and maintain TheCoAuthor.com end to end.",
+    "I'm Leng, a full-stack developer with over a year of production experience building secure admin systems with role-based access. I work with Next.js, Nuxt, React and NestJS, with a focus on clean architecture, access control and API design. I took the NeuralShield IVS front end from prototype to launch, and I built and maintain TheCoAuthor.com end to end.",
   longBio:
     'Full-stack systems developer specializing in multi-role RBAC architectures, low-latency publishing engines, and clean backend APIs with Next.js 16, NestJS, and PostgreSQL.',
   professionalSummary: [
