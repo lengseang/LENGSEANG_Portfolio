@@ -118,7 +118,7 @@ export const personalInfo = {
   telegram: 'https://t.me/LegendOfLeng',
   resumeUrl: '/Khem_Seangleng_CV.pdf',
   shortBio:
-    'Full-stack systems developer specializing in multi-role RBAC architectures, low-latency publishing engines, and clean backend APIs with Next.js 16, NestJS, and PostgreSQL.',
+    "I'm Leng, a full-stack developer interested in both front-end design and back-end system design. I work mainly with Vue, React, and modern JavaScript to build clean, responsive, and user-friendly interfaces, and I enjoy learning new tools, improving code quality, and working with a team to build practical web products.",
   longBio:
     'Full-stack systems developer specializing in multi-role RBAC architectures, low-latency publishing engines, and clean backend APIs with Next.js 16, NestJS, and PostgreSQL.',
   professionalSummary: [
@@ -150,7 +150,7 @@ export const personalInfo = {
 
 export const navItems: NavItem[] = [
   { href: '/#home', label: 'Home' },
-  { href: '/#about', label: 'Systems' },
+  { href: '/#about', label: 'About' },
   { href: '/#experience', label: 'Experience' },
   { href: '/#projects', label: 'Projects' },
   { href: '/#stack', label: 'Stack' },
@@ -638,9 +638,9 @@ export const experience: TimelineItem[] = [
     description:
       'Developed frontend systems for AI model analysis and built large-scale administrative interfaces with strict security considerations.',
     points: [
-      'Neuralsh.com: Developed the frontend for an AI model analysis platform, managing secure backend API integrations and implementing strict security considerations. (Frontend)',
-      'Admin Dashboard: Built a large-scale interface for data storage and evaluation, featuring Role-Based Access Control (RBAC) and multiple dynamic user pages.',
-      'Developed SVG map API integrations and UI performance optimization.',
+      'Neuralsh.com: developed the frontend for an AI model analysis platform, including secure backend API integration.',
+      'Admin Dashboard: built a large interface for data storage and evaluation, with role-based access control (RBAC) and dynamic user pages.',
+      'Developed an SVG map API and improved UI performance.',
     ],
     skillsAcquired: ['Next.js', 'RBAC Implementation', 'AI Model Integration', 'SVG Map API', 'UI Optimization'],
     projects: ['neuralshield-ivs'],
@@ -651,9 +651,8 @@ export const experience: TimelineItem[] = [
     organization: 'BS Express Cambodia',
     description: 'Engineered operational workflows and interfaces for logistics management and driver applications.',
     points: [
-      'BS Express Driver App: Understood and implemented multi-role operational workflows: Branch-to-Branch, Branch-to-Customer, and Customer-to-Branch.',
-      'Design UI & Structured push notification triggers and real-time status handoffs across Dashboard, Driver App, and Customer interfaces.',
-      'Optimized driver assignment processes and tracking accuracy across distribution hubs.',
+      'BS Express Driver App: worked on multi-role delivery workflows: Branch-to-Branch, Branch-to-Customer, and Customer-to-Branch.',
+      'Designed the UI and structured push notifications and real-time status updates across the dashboard, driver app, and customer app.',
     ],
     skillsAcquired: ['Workflow Architecture', 'Push Notifications', 'Real-time Handoffs', 'Mobile UI Design'],
     projects: ['bs-express'],

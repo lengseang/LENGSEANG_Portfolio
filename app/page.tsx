@@ -1,399 +1,395 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
-
-import { ChapterRail } from '@/app/_components/ChapterRail';
 import { ConnectModal } from '@/app/_components/connect-modal';
 import { ContactForm } from '@/app/_components/contact-form';
-import { ExperienceSection } from '@/app/_components/ExperienceSection';
 import { Icon } from '@/app/_components/icon';
-import { BlurTextReveal, Magnetic, MotionItem, MotionReveal, MotionStagger } from '@/app/_components/motion';
-import { ProjectsSection } from '@/app/_components/ProjectsSection';
-import { ScrollFilm } from '@/app/_components/ScrollFilm';
-import { SkillsRadar } from '@/app/_components/SkillsRadar';
-import { SiteHeader } from '@/app/_components/site-header';
+import { ThemeToggle } from '@/app/_components/ThemeToggle';
+import { useScrollSpy } from '@/app/_components/use-scroll-spy';
 
-import { certifications, education, navItems, personalInfo, socialLinks } from '@/app/_data/portfolio';
+import { certifications, education, experience, navItems, personalInfo, socialLinks } from '@/app/_data/portfolio';
+
+// Facts follow the CV (public/Khem_Seangleng_CV.pdf) and the live sites. Keep them in step.
+type Project = {
+  title: string;
+  kind: string;
+  summary: string;
+  stack: string[];
+  image: string;
+  href?: string;
+  linkLabel?: string;
+};
+
+const featured: Project = {
+  title: 'Deffier',
+  kind: 'Desktop app for Windows · deffier.com',
+  summary:
+    'A workspace for running AI coding agents side by side: Claude Code, Codex, Gemini CLI and Antigravity, each in its own git worktree and branch. Agents post progress to a shared room, a verify step checks the diff and tests against the goal, and you review and merge. You can follow along from your phone over your own Tailscale network.',
+  stack: ['Rust', 'Git worktrees', 'Windows', 'Astro (site)'],
+  image: '/portfolio/deffier.png',
+  href: 'https://deffier.com/',
+  linkLabel: 'deffier.com',
+};
+
+const projects: Project[] = [
+  {
+    title: 'TheCoAuthor',
+    kind: 'Publishing platform · Phnom Penh',
+    summary:
+      'An open platform where anyone can write and share stories in English and Khmer, from explainers on Cambodian law and business to history, travel and personal stories. I built it end to end: the rich-text editor with auto-saved drafts, author pages, topics, sign-in with role-based access, and paid writer plans.',
+    stack: ['Next.js', 'NestJS', 'PostgreSQL', 'JWT'],
+    image: '/portfolio/thecoauthor.png',
+    href: 'https://thecoauthor.com/',
+    linkLabel: 'thecoauthor.com',
+  },
+  {
+    title: 'Heng Heng Angkor Bridal',
+    kind: 'Business website · Siem Reap',
+    summary:
+      'Website for a bridal studio in Siem Reap: pre-wedding photo shoots at Angkor, full wedding packages and a dress gallery, in Khmer, English and French, with a way to book a meeting with the owner.',
+    stack: ['Next.js', 'Vercel', 'Khmer / EN / FR'],
+    image: '/portfolio/hengheng-angkor.png',
+    href: 'https://www.henghengangkor.com/',
+    linkLabel: 'henghengangkor.com',
+  },
+  {
+    title: 'Neuralsh.com',
+    kind: 'AI model analysis platform · Prestige Alliance',
+    summary:
+      'Front end for an AI model analysis platform, plus a large admin dashboard for storing and evaluating data, with role-based access and an SVG map.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    image: '/portfolio/neuralshield-ivs-thumb.png',
+    href: 'https://ivs.neuralsh.com/',
+    linkLabel: 'ivs.neuralsh.com',
+  },
+  {
+    title: 'BS Express Driver App',
+    kind: 'Logistics · BS Express Cambodia',
+    summary:
+      'Driver app for parcel delivery covering Branch-to-Branch, Branch-to-Customer and Customer-to-Branch flows, with push notifications and status updates shared across the dashboard, driver and customer apps.',
+    stack: ['React Native', 'UI design', 'Push notifications'],
+    image: '/portfolio/bs-express-thumb.jpg',
+  },
+  {
+    title: 'REEDAR',
+    kind: 'Car rental web app',
+    summary: 'Responsive Vue.js app for browsing and booking rental cars, with a short, simple booking flow.',
+    stack: ['Vue.js', 'JavaScript', 'CSS'],
+    image: '/portfolio/reedar-thumb.png',
+    href: 'https://reedar.vercel.app/',
+    linkLabel: 'reedar.vercel.app',
+  },
+];
+
+const skills = [
+  { group: 'Languages', items: 'JavaScript (ES6+), TypeScript' },
+  { group: 'Front end', items: 'React, Next.js, Vue.js, Nuxt.js, Tailwind CSS' },
+  { group: 'Back end', items: 'NestJS, Express, REST APIs, JWT and role-based access' },
+  { group: 'Mobile', items: 'React Native' },
+  { group: 'Databases', items: 'PostgreSQL, MySQL, SQL' },
+  { group: 'Cloud & tools', items: 'Vercel, Firebase, DigitalOcean, AWS, Git, GitHub, Figma' },
+];
+
+const sections = navItems.filter((item) => item.href !== '/#home');
+
+function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
+  return (
+    <div className="mb-8 space-y-2">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 className="font-display text-2xl sm:text-3xl">{title}</h2>
+    </div>
+  );
+}
+
+function ProjectLink({ project }: { project: Project }) {
+  if (!project.href) return null;
+  return (
+    <a
+      href={project.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-1 text-sm font-semibold text-[color:var(--accent)] underline-offset-4 hover:underline"
+    >
+      {project.linkLabel ?? 'Visit'} <Icon icon="solar:arrow-right-up-linear" width={14} />
+    </a>
+  );
+}
+
+function Stack({ items }: { items: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {items.map((item) => (
+        <li
+          key={item}
+          className="rounded-md bg-[color:var(--accent-soft)] px-2 py-1 text-xs font-medium text-[color:var(--accent)]"
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Home() {
   const [isConnectOpen, setIsConnectOpen] = useState(false);
+  const { active } = useScrollSpy(sections);
 
   return (
-    <div className="min-h-screen bg-transparent text-[color:var(--text-strong)]">
-      <ScrollFilm />
-      <SiteHeader items={navItems} />
-      <ChapterRail items={navItems} />
-      <main>
-        {/* ===== HERO: the film shows his face; only the name sits at the bottom ===== */}
-        <section
-          id="home"
-          className="relative flex min-h-[calc(100svh-4rem)] items-end overflow-hidden lg:min-h-[calc(100vh-72px)]"
-        >
-          {/* soft fade from the bottom so the name always reads, whatever frame is behind it */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(to top, color-mix(in srgb, var(--background) 80%, transparent) 0%, transparent 45%)',
-            }}
+    <div className="mx-auto min-h-screen max-w-6xl px-5 sm:px-8 lg:grid lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-16">
+      {/* ===== SIDEBAR: who, what, where to go (fixed on wide screens) ===== */}
+      <header id="home" className="flex flex-col gap-8 pt-14 pb-10 lg:sticky lg:top-0 lg:h-screen lg:py-16">
+        <div className="space-y-5">
+          <Image
+            src="/portfolio/khem-profile.jpg"
+            alt="Portrait of Khem Seangleng"
+            width={160}
+            height={160}
+            priority
+            className="h-24 w-24 rounded-full border border-[color:var(--border-soft)] object-cover"
           />
-          <div className="relative mx-auto flex w-full max-w-7xl items-end justify-between gap-6 px-5 pb-10 sm:px-6 lg:px-8 lg:pb-14">
-            <h1 className="font-display text-6xl leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl xl:text-9xl">
-              <BlurTextReveal text="Khem" />
-              <br />
-              <BlurTextReveal text="Seangleng" delay={0.1} />
-            </h1>
-            <a
-              href="/#about"
-              className="mb-2 hidden shrink-0 flex-col items-center gap-2 text-[11px] font-mono uppercase tracking-[0.3em] text-[color:var(--text-soft)] hover:text-[color:var(--text-strong)] sm:flex"
-            >
-              Scroll
-              <motion.span
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+          <div className="space-y-2">
+            <h1 className="font-display text-4xl sm:text-5xl">{personalInfo.name}</h1>
+            <p className="text-lg font-medium text-[color:var(--text-soft)]">
+              {personalInfo.role} · {personalInfo.location}
+            </p>
+          </div>
+          <p className="max-w-sm leading-relaxed text-[color:var(--text-soft)]">
+            I build web products end to end, from the interface to the API and database. Currently building Deffier, a
+            desktop workspace for AI coding agents.
+          </p>
+        </div>
+
+        <nav aria-label="Sections" className="hidden lg:block">
+          <ul className="space-y-3">
+            {sections.map((item, i) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className={`group flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] ${
+                    i === active ? 'text-[color:var(--text-strong)]' : 'text-[color:var(--text-muted)]'
+                  } hover:text-[color:var(--text-strong)]`}
+                >
+                  <span
+                    className={`h-px transition-all ${
+                      i === active ? 'w-12 bg-[color:var(--accent)]' : 'w-6 bg-[color:var(--text-muted)]'
+                    } group-hover:w-12`}
+                  />
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="space-y-5 lg:mt-auto">
+          <div className="flex flex-wrap gap-3">
+            <a href={personalInfo.resumeUrl} download="Khem_Seangleng_CV.pdf" className="button-primary">
+              <Icon icon="solar:download-minimalistic-linear" width={18} />
+              Download CV
+            </a>
+            <button type="button" onClick={() => setIsConnectOpen(true)} className="button-secondary">
+              <Icon icon="solar:qr-code-linear" width={18} />
+              Links &amp; QR
+            </button>
+          </div>
+          <div className="flex items-center gap-4">
+            {socialLinks.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target={item.href.startsWith('http') ? '_blank' : undefined}
+                rel="noopener noreferrer"
+                className="text-[color:var(--text-muted)] hover:text-[color:var(--accent)]"
+                aria-label={item.label}
               >
-                <Icon icon="solar:alt-arrow-down-linear" width={20} />
-              </motion.span>
+                <Icon icon={item.icon} width={20} />
+              </a>
+            ))}
+            <span className="ml-auto">
+              <ThemeToggle />
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {/* ===== CONTENT ===== */}
+      <main className="space-y-24 pb-16 lg:py-16">
+        <section id="about" className="scroll-mt-16">
+          <SectionTitle eyebrow="About" title="About me" />
+          <div className="space-y-4 leading-relaxed text-[color:var(--text-soft)]">
+            <p>{personalInfo.shortBio}</p>
+            <p>
+              I&apos;m in my final year of a Bachelor of Computer Science at the Royal University of Phnom Penh.
+              I&apos;ve worked as a full-stack developer at Prestige Alliance and on the driver app at BS Express
+              Cambodia, and I build and run my own products on the side.
+            </p>
+            <p>{personalInfo.availability}.</p>
+          </div>
+        </section>
+
+        <section id="experience" className="scroll-mt-16">
+          <SectionTitle eyebrow="Experience" title="Where I've worked" />
+          <ol className="space-y-10">
+            {experience.map((job) => (
+              <li key={job.organization} className="grid gap-2 sm:grid-cols-[150px_1fr] sm:gap-6">
+                <p className="pt-0.5 text-xs font-semibold uppercase tracking-wide text-[color:var(--text-muted)]">
+                  {job.period}
+                </p>
+                <div className="space-y-3">
+                  <h3 className="font-semibold">
+                    {job.title} · <span className="text-[color:var(--accent)]">{job.organization}</span>
+                  </h3>
+                  <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[color:var(--text-soft)]">
+                    {job.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  {job.skillsAcquired && <Stack items={job.skillsAcquired.slice(0, 4)} />}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="projects" className="scroll-mt-16">
+          <SectionTitle eyebrow="Projects" title="Things I've built" />
+
+          {/* featured: the current product */}
+          <article className="panel mb-8 overflow-hidden">
+            <div className="relative aspect-[16/9] border-b border-[color:var(--border-soft)]">
+              <Image
+                src={featured.image}
+                alt={`${featured.title} website`}
+                fill
+                sizes="(min-width: 1024px) 700px, 100vw"
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="space-y-3 p-6">
+              <p className="eyebrow">Current product</p>
+              <div>
+                <h3 className="text-xl font-semibold">{featured.title}</h3>
+                <p className="text-sm text-[color:var(--text-muted)]">{featured.kind}</p>
+              </div>
+              <p className="leading-relaxed text-[color:var(--text-soft)]">{featured.summary}</p>
+              <Stack items={featured.stack} />
+              <ProjectLink project={featured} />
+            </div>
+          </article>
+
+          <div className="space-y-8">
+            {projects.map((project) => (
+              <article
+                key={project.title}
+                className="grid gap-4 border-t border-[color:var(--border-soft)] pt-8 sm:grid-cols-[200px_1fr] sm:gap-6"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-[color:var(--border-soft)]">
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} screenshot`}
+                    fill
+                    sizes="(min-width: 640px) 200px, 100vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <div>
+                    <h3 className="font-semibold">{project.title}</h3>
+                    <p className="text-sm text-[color:var(--text-muted)]">{project.kind}</p>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[color:var(--text-soft)]">{project.summary}</p>
+                  <Stack items={project.stack} />
+                  <ProjectLink project={project} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="stack" className="scroll-mt-16">
+          <SectionTitle eyebrow="Skills" title="Tools I work with" />
+          <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+            {skills.map((skill) => (
+              <div key={skill.group} className="border-b border-[color:var(--border-soft)] pb-4">
+                <dt className="text-sm font-semibold">{skill.group}</dt>
+                <dd className="mt-1 text-sm text-[color:var(--text-soft)]">{skill.items}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="education" className="scroll-mt-16 grid gap-12 sm:grid-cols-2">
+          <div>
+            <SectionTitle eyebrow="Education" title="Education" />
+            <ol className="space-y-6">
+              {education.map((item) => (
+                <li key={item.title + item.period}>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--text-muted)]">
+                    {item.period}
+                  </p>
+                  <h3 className="mt-1 font-semibold">{item.title}</h3>
+                  <p className="text-sm text-[color:var(--text-soft)]">{item.organization}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <SectionTitle eyebrow="Certifications" title="Certifications" />
+            <ul className="space-y-4">
+              {certifications.slice(0, 6).map((cert) => (
+                <li key={cert.title}>
+                  <a
+                    href={cert.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold underline-offset-4 hover:text-[color:var(--accent)] hover:underline"
+                  >
+                    {cert.title}
+                  </a>
+                  <p className="text-sm text-[color:var(--text-muted)]">
+                    {cert.issuer} · {cert.year}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <a
+              href="/certifications"
+              className="mt-5 inline-block text-sm font-semibold text-[color:var(--accent)] hover:underline"
+            >
+              All certifications →
             </a>
           </div>
         </section>
-        {/* ===== SYSTEMS & ARCHITECTURE TENETS (opens with the intro band) ===== */}
-        <section id="about" className="border-b border-black/[0.06] dark:border-white/8">
-          <div className="mx-auto max-w-6xl px-5 py-18 sm:px-6 lg:px-8 lg:py-24">
-            {/* intro band: role, bio, actions and proof */}
-            <MotionReveal className="glass mb-16 grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12 lg:p-10">
-              <div className="space-y-4">
-                <p className="eyebrow">Full-Stack Systems Engineer &middot; Phnom Penh</p>
-                <p className="font-display text-3xl leading-tight text-[color:var(--text-strong)] sm:text-4xl">
-                  {personalInfo.role} &mdash; Clean Architecture &amp; Granular RBAC
-                </p>
-                <p className="text-base leading-relaxed text-[color:var(--text-soft)]">{personalInfo.shortBio}</p>
-                <p className="text-sm text-[color:var(--text-muted)]">
-                  Available for select roles &middot; RUPP Computer Science (4th Year)
-                </p>
-              </div>
-              <div className="space-y-6">
-                <div className="flex flex-wrap gap-3">
-                  <Magnetic strength={0.35}>
-                    <motion.div
-                      whileHover={{ scale: 1.04 }}
-                      whileTap={{ scale: 0.96 }}
-                      transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                    >
-                      <Link href="/#projects" className="button-primary">
-                        View my work
-                      </Link>
-                    </motion.div>
-                  </Magnetic>
 
-                  <Magnetic strength={0.35}>
-                    <motion.div
-                      whileHover={{ scale: 1.04 }}
-                      whileTap={{ scale: 0.96 }}
-                      transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                    >
-                      <a
-                        href="/Khem_Seangleng_CV.pdf"
-                        download="Khem_Seangleng_CV.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="button-secondary inline-flex items-center justify-center gap-2"
-                      >
-                        <Icon icon="solar:document-text-bold-duotone" width={18} />
-                        Download CV
-                      </a>
-                    </motion.div>
-                  </Magnetic>
-
-                  <Magnetic strength={0.35}>
-                    <motion.div
-                      whileHover={{ scale: 1.04 }}
-                      whileTap={{ scale: 0.96 }}
-                      transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setIsConnectOpen(true)}
-                        className="button-secondary inline-flex items-center justify-center gap-2 cursor-pointer"
-                        title="Open Social Links & QR"
-                      >
-                        <Icon icon="solar:link-circle-bold-duotone" width={18} />
-                        Connect & QR
-                      </button>
-                    </motion.div>
-                  </Magnetic>
-                </div>
-                <div className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[color:var(--border-soft)] pt-6">
-                  {[
-                    { value: '05+', label: 'Production Systems' },
-                    { value: '06', label: 'RBAC Roles Architected' },
-                    { value: '100%', label: 'Status Tracking Sync' },
-                    { value: '<100ms', label: 'Editor Draft Latency' },
-                  ].map((metric) => (
-                    <div key={metric.label}>
-                      <p className="font-display text-3xl font-bold text-[color:var(--text-strong)]">{metric.value}</p>
-                      <p className="mt-1 text-xs text-[color:var(--text-muted)]">{metric.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </MotionReveal>
-            <MotionReveal className="space-y-12">
-              <div className="glass max-w-3xl space-y-3 p-6 sm:p-8">
-                <p className="eyebrow">Architecture &amp; Core Systems</p>
-                <BlurTextReveal
-                  as="h2"
-                  text="Engineered from domain schema to high-speed client interface."
-                  className="font-display text-4xl leading-tight sm:text-5xl"
-                />
-                <p className="text-base sm:text-lg leading-relaxed text-[color:var(--text-soft)]">
-                  Architectural principles focused on authorization hierarchies, low-latency client interaction, and
-                  deterministic logistics workflows.
-                </p>
-              </div>
-
-              {/* Architectural Pillars (Clean Editorial - Zero AI Bento Clutter) */}
-              <div className="grid gap-6 md:grid-cols-3">
-                {/* Pillar 01 */}
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-                  className="panel p-6 sm:p-7 space-y-4 flex flex-col justify-between"
-                >
-                  <div className="space-y-3">
-                    <span className="text-xs font-mono font-bold text-[color:var(--accent)] tracking-wider">
-                      01 / SECURITY
-                    </span>
-                    <h3 className="text-xl font-bold font-display text-[color:var(--text-strong)]">
-                      Granular Multi-Tier RBAC
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[color:var(--text-soft)]">
-                      Structured authorization architectures with permission hierarchies and role inheritance across 6
-                      distinct user tiers at Prestige Alliance. Built JWT token guards, session revocation, and dynamic
-                      user routing.
-                    </p>
-                  </div>
-                  <p className="pt-3 border-t border-black/[0.05] dark:border-white/8 text-xs font-mono text-[color:var(--text-muted)]">
-                    NestJS &middot; PostgreSQL &middot; JWT &middot; Guard Middleware
-                  </p>
-                </motion.div>
-
-                {/* Pillar 02 */}
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-                  className="panel p-6 sm:p-7 space-y-4 flex flex-col justify-between"
-                >
-                  <div className="space-y-3">
-                    <span className="text-xs font-mono font-bold text-[color:var(--accent)] tracking-wider">
-                      02 / INTERACTION
-                    </span>
-                    <h3 className="text-xl font-bold font-display text-[color:var(--text-strong)]">
-                      Low-Latency Publishing
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[color:var(--text-soft)]">
-                      Architected thecoauthor.com digital writing platform with a custom Tiptap rich-text editor,
-                      debounced auto-save drafts, markdown transforms, and sub-100ms editing latency.
-                    </p>
-                  </div>
-                  <p className="pt-3 border-t border-black/[0.05] dark:border-white/8 text-xs font-mono text-[color:var(--text-muted)]">
-                    Next.js 16 &middot; Tiptap &middot; Auto-Save &middot; Turbopack
-                  </p>
-                </motion.div>
-
-                {/* Pillar 03 */}
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-                  className="panel p-6 sm:p-7 space-y-4 flex flex-col justify-between"
-                >
-                  <div className="space-y-3">
-                    <span className="text-xs font-mono font-bold text-[color:var(--accent)] tracking-wider">
-                      03 / WORKFLOWS
-                    </span>
-                    <h3 className="text-xl font-bold font-display text-[color:var(--text-strong)]">
-                      Logistics State Machines
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[color:var(--text-soft)]">
-                      Structured 3-way operational delivery handoffs for BS Express Cambodia (Branch-to-Branch,
-                      Branch-to-Customer, Customer-to-Branch) with real-time push notification triggers and instant QR
-                      verification.
-                    </p>
-                  </div>
-                  <p className="pt-3 border-t border-black/[0.05] dark:border-white/8 text-xs font-mono text-[color:var(--text-muted)]">
-                    State Machines &middot; QR Verification &middot; Push Triggers
-                  </p>
-                </motion.div>
-              </div>
-            </MotionReveal>
-          </div>
-        </section>
-        {/* ===== EXPERIENCE ===== */}
-        <ExperienceSection />
-        {/* ===== PROJECTS ===== */}
-        <ProjectsSection />
-        {/* ===== TECHNICAL SKILLS & STACK ===== */}
-        <SkillsRadar />
-        {/* ===== EDUCATION & CERTIFICATIONS ===== */}
-        <section id="education" className="border-y border-white/8">
-          <div className="mx-auto max-w-6xl px-5 py-18 sm:px-6 lg:px-8 lg:py-24">
-            <div className="grid gap-12 lg:grid-cols-2">
-              {/* Education */}
-              <MotionReveal className="space-y-8">
-                <div className="glass w-fit space-y-3 px-6 py-5">
-                  <p className="eyebrow">Education</p>
-                  <h2 className="font-display text-3xl leading-none sm:text-4xl">Academic background</h2>
-                </div>
-                <MotionStagger className="space-y-6">
-                  {education.map((item) => (
-                    <MotionItem key={item.title}>
-                      <motion.div
-                        whileHover={{ y: -3, scale: 1.01 }}
-                        transition={{ type: 'spring', stiffness: 350, damping: 24 }}
-                        className="space-y-2 panel p-5"
-                      >
-                        <p className="text-xs uppercase tracking-[0.22em] text-[color:var(--text-muted)]">
-                          {item.period}
-                        </p>
-                        <h3 className="text-lg font-semibold">{item.title}</h3>
-                        <p className="text-sm text-[color:var(--accent)]">{item.organization}</p>
-                        <p className="text-sm leading-7 text-[color:var(--text-soft)]">{item.description}</p>
-                      </motion.div>
-                    </MotionItem>
-                  ))}
-                </MotionStagger>
-              </MotionReveal>
-
-              {/* Certifications */}
-              <MotionReveal className="space-y-8">
-                <div className="glass w-fit space-y-3 px-6 py-5">
-                  <p className="eyebrow">Certifications</p>
-                  <h2 className="font-display text-3xl leading-none sm:text-4xl">Continuous learning</h2>
-                </div>
-                <MotionStagger className="space-y-4">
-                  {certifications.slice(0, 6).map((cert) => (
-                    <MotionItem key={cert.title}>
-                      <motion.a
-                        href={cert.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        whileHover={{ y: -2, x: 2 }}
-                        transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                        className="block p-4 bg-white/[0.02] border border-white/5 rounded-xl hover:bg-white/[0.04] hover:border-white/10 transition-colors duration-200 group"
-                      >
-                        <div className="flex items-start justify-between gap-4">
-                          <div>
-                            <h3 className="text-base font-medium text-[color:var(--text-strong)] group-hover:text-[color:var(--accent)] transition-colors">
-                              {cert.title}
-                            </h3>
-                            <p className="text-sm text-[color:var(--text-muted)] mt-1">
-                              {cert.issuer} &middot; {cert.year}
-                            </p>
-                            <p className="text-sm text-[color:var(--text-soft)] mt-1">{cert.focus}</p>
-                          </div>
-                          <Icon
-                            icon="solar:arrow-right-up-linear"
-                            width={16}
-                            className="text-[color:var(--text-muted)] group-hover:text-[color:var(--accent)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0 mt-1"
-                          />
-                        </div>
-                      </motion.a>
-                    </MotionItem>
-                  ))}
-                </MotionStagger>
-              </MotionReveal>
-            </div>
-          </div>
-        </section>
-        {/* ===== CONTACT ===== */}
-        <section id="contact" className="mx-auto max-w-6xl px-5 py-18 sm:px-6 lg:px-8 lg:py-24">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
-            <MotionReveal className="glass space-y-6 p-6 sm:p-8">
-              <div className="space-y-3">
-                <p className="eyebrow">Contact & Collaboration</p>
-                <h2 className="font-display text-4xl leading-none sm:text-5xl">Let&apos;s build something solid.</h2>
-              </div>
-
-              <p className="max-w-md text-sm leading-7 text-[color:var(--text-soft)]">{personalInfo.availability}</p>
-
-              <div className="space-y-4">
-                {socialLinks.map((item) => {
-                  const displayValue =
-                    item.label === 'Email'
-                      ? personalInfo.email
-                      : item.label === 'Telegram'
-                        ? '@LegendOfLeng'
-                        : item.label === 'LinkedIn'
-                          ? 'LinkedIn Profile'
-                          : item.label === 'GitHub'
-                            ? 'github.com/lengseang'
-                            : personalInfo.phone;
-                  return (
-                    <a key={item.label} href={item.href} className="contact-link group">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-[color:var(--accent)] transition-colors group-hover:bg-white/[0.08]">
-                        <Icon icon={item.icon} width={18} />
-                      </span>
-                      <span className="text-sm text-[color:var(--text-soft)]">{displayValue}</span>
-                    </a>
-                  );
-                })}
-
-                <div className="pt-2 flex flex-wrap gap-3">
-                  <a
-                    href="/Khem_Seangleng_CV.pdf"
-                    download="Khem_Seangleng_CV.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="button-secondary inline-flex items-center gap-2 text-xs"
-                  >
-                    <Icon icon="solar:document-text-bold-duotone" width={16} />
-                    Download Full Resume / CV (PDF)
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setIsConnectOpen(true)}
-                    className="button-secondary inline-flex items-center gap-2 text-xs"
-                  >
-                    <Icon icon="solar:qr-code-bold-duotone" width={16} />
-                    CV QR Code
-                  </button>
-                </div>
-              </div>
-            </MotionReveal>
-
-            <MotionReveal>
-              <ContactForm email={personalInfo.email} />
-            </MotionReveal>
-          </div>
-        </section>
-      </main>
-      {/* ===== FOOTER ===== */}
-      <footer className="border-t border-white/8">
-        <div className="mx-auto max-w-6xl px-5 py-8 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-between">
-            <p className="text-xs text-[color:var(--text-muted)]">
-              &copy; {new Date().getFullYear()} Khem Seangleng. Built with Next.js.
-            </p>
-            <div className="flex gap-4">
-              {socialLinks.map((item) => (
+        <section id="contact" className="scroll-mt-16">
+          <SectionTitle eyebrow="Contact" title="Get in touch" />
+          <div className="grid gap-10 sm:grid-cols-[1fr_1.3fr]">
+            <div className="space-y-3 text-sm text-[color:var(--text-soft)]">
+              <p>The quickest way to reach me is email or Telegram.</p>
+              <p>
                 <a
-                  key={item.label}
-                  href={item.href}
-                  className="text-[color:var(--text-muted)] hover:text-[color:var(--text-strong)] transition-colors"
-                  aria-label={item.label}
+                  href={`mailto:${personalInfo.email}`}
+                  className="font-semibold text-[color:var(--accent)] hover:underline"
                 >
-                  <Icon icon={item.icon} width={16} />
+                  {personalInfo.email}
                 </a>
-              ))}
+              </p>
+              <p>
+                <a href={`tel:${personalInfo.phone.replace(/[^+\d]/g, '')}`} className="hover:underline">
+                  {personalInfo.phone}
+                </a>
+              </p>
             </div>
+            <ContactForm email={personalInfo.email} />
           </div>
-        </div>
-      </footer>
+        </section>
 
-      {/* Quick Connect Popup Modal */}
+        <footer className="border-t border-[color:var(--border-soft)] pt-6 text-xs text-[color:var(--text-muted)]">
+          &copy; {new Date().getFullYear()} {personalInfo.name}. Built with Next.js.
+        </footer>
+      </main>
+
       <ConnectModal isOpen={isConnectOpen} onClose={() => setIsConnectOpen(false)} />
     </div>
   );

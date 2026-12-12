@@ -60,58 +60,58 @@ export function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
       handle: 'khem-seangleng',
       href: personalInfo.linkedIn,
       icon: 'simple-icons:linkedin',
-      color: 'hover:border-blue-500/40 hover:bg-blue-500/10 text-blue-400',
+      color: 'hover:border-[color:var(--accent)] text-[color:var(--accent)]',
     },
     {
       title: 'GitHub',
       handle: 'github.com/lengseang',
       href: personalInfo.github,
       icon: 'simple-icons:github',
-      color: 'hover:border-purple-500/40 hover:bg-purple-500/10 text-purple-400',
+      color: 'hover:border-[color:var(--accent)] text-[color:var(--accent)]',
     },
     {
       title: 'thecoauthor.com',
-      badge: 'Live SaaS',
+      badge: 'Writing platform',
       handle: 'thecoauthor.com',
       href: 'https://www.thecoauthor.com',
       icon: 'solar:compass-bold-duotone',
-      color: 'hover:border-amber-500/40 hover:bg-amber-500/10 text-amber-400',
+      color: 'hover:border-[color:var(--accent)] text-[color:var(--accent)]',
     },
     {
-      title: 'Alauna',
-      badge: 'Mobile App',
-      handle: 'On-Device Local Inference',
-      href: 'https://github.com/lengseang/alauna',
-      icon: 'solar:smartphone-bold-duotone',
-      color: 'hover:border-zinc-500/40 hover:bg-zinc-500/10 text-[color:var(--text-strong)]',
+      title: 'Deffier',
+      badge: 'Desktop app',
+      handle: 'deffier.com',
+      href: 'https://deffier.com/',
+      icon: 'solar:monitor-bold-duotone',
+      color: 'hover:border-[color:var(--accent)] text-[color:var(--accent)]',
     },
     {
       title: 'Portfolio Website',
       handle: 'lengseang.dev',
       href: '/',
       icon: 'solar:laptop-bold-duotone',
-      color: 'hover:border-emerald-500/40 hover:bg-emerald-500/10 text-emerald-400',
+      color: 'hover:border-[color:var(--accent)] text-[color:var(--accent)]',
     },
     {
       title: 'Telegram',
       handle: '@LegendOfLeng',
       href: personalInfo.telegram,
       icon: 'simple-icons:telegram',
-      color: 'hover:border-sky-500/40 hover:bg-sky-500/10 text-sky-400',
+      color: 'hover:border-[color:var(--accent)] text-[color:var(--accent)]',
     },
     {
       title: 'Email',
       handle: personalInfo.email,
       href: `mailto:${personalInfo.email}?subject=Opportunity%20Inquiry%20for%20Khem%20Seangleng`,
       icon: 'solar:letter-bold-duotone',
-      color: 'hover:border-rose-500/40 hover:bg-rose-500/10 text-rose-400',
+      color: 'hover:border-[color:var(--accent)] text-[color:var(--accent)]',
     },
     {
       title: 'Direct Call',
       handle: personalInfo.phone,
       href: `tel:${personalInfo.phone.replace(/[^+\d]/g, '')}`,
       icon: 'solar:phone-calling-rounded-bold-duotone',
-      color: 'hover:border-emerald-500/40 hover:bg-emerald-500/10 text-emerald-400',
+      color: 'hover:border-[color:var(--accent)] text-[color:var(--accent)]',
     },
   ];
 
@@ -126,7 +126,7 @@ export function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/80 backdrop-blur-md"
+            className="fixed inset-0 bg-black/60"
           />
 
           {/* Modal Container */}
@@ -163,7 +163,7 @@ export function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
                     <h2 className="truncate text-base font-bold font-display text-[color:var(--text-strong)]">
                       {personalInfo.name}
                     </h2>
-                    <span className="flex h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
+                    <span className="flex h-1.5 w-1.5 rounded-full bg-[color:var(--accent)]" />
                   </div>
                   <p className="text-xs text-[color:var(--accent)] font-medium">{personalInfo.role}</p>
                 </div>
@@ -181,7 +181,7 @@ export function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
                   }`}
                 >
                   <Icon icon="solar:link-circle-bold-duotone" width={14} />
-                  Social Links
+                  Links
                 </button>
                 <button
                   type="button"
@@ -193,7 +193,7 @@ export function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
                   }`}
                 >
                   <Icon icon="solar:qr-code-bold-duotone" width={14} />
-                  CV QR Code
+                  QR code
                 </button>
               </div>
             </div>
@@ -221,10 +221,10 @@ export function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
                           onClick={() => {
                             if (!isExternal) onClose();
                           }}
-                          className={`group flex items-center justify-between rounded-xl border border-white/8 bg-white/[0.025] p-2.5 transition-all duration-200 hover:border-white/20 hover:bg-white/[0.06] ${item.color}`}
+                          className={`group flex items-center justify-between rounded-xl border border-[color:var(--border-soft)] p-2.5 ${item.color}`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 group-hover:scale-105 transition-transform">
+                            <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-[color:var(--accent-soft)]">
                               <Icon icon={item.icon} width={17} />
                             </span>
                             <div className="min-w-0">
@@ -247,14 +247,14 @@ export function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
                   </div>
 
                   {/* Dual Action Bottom Bar */}
-                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/8">
+                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[color:var(--border-soft)]">
                     <button
                       type="button"
                       onClick={downloadVCard}
                       className="button-secondary flex items-center justify-center gap-1.5 py-2 text-xs font-semibold"
                     >
                       <Icon icon="solar:user-plus-bold-duotone" width={14} />
-                      Save Contact
+                      Save contact
                     </button>
                     <a
                       href="/Khem_Seangleng_CV.pdf"
@@ -269,8 +269,8 @@ export function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
               ) : (
                 /* QR Code Tab */
                 <div className="flex flex-col items-center text-center space-y-3 py-1">
-                  <div className="relative rounded-xl bg-white p-2.5 shadow-xl border-2 border-white/90">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <div className="relative rounded-xl bg-white p-2.5 border border-[color:var(--border-soft)]">
+                    {/* biome-ignore lint/performance/noImgElement: external QR image */}
                     <img
                       src={qrImageUrl}
                       alt="QR Code to Khem Seangleng Links"
@@ -281,15 +281,15 @@ export function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
                   </div>
 
                   <p className="text-xs text-[color:var(--text-muted)] max-w-xs">
-                    Print this QR code on your CV to give recruiters instant access to all your profiles.
+                    Scan to open all my links on your phone.
                   </p>
 
-                  <div className="flex w-full items-center justify-between rounded-lg border border-white/10 bg-white/[0.03] p-1.5 text-xs">
+                  <div className="flex w-full items-center justify-between rounded-lg border border-[color:var(--border-soft)] p-1.5 text-xs">
                     <span className="truncate font-mono text-[11px] text-[color:var(--text-soft)] pl-2">{qrUrl}</span>
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="flex items-center gap-1 rounded bg-white/10 px-2 py-1 text-[11px] font-medium text-[color:var(--text-strong)] hover:bg-white/20 transition-colors"
+                      className="flex items-center gap-1 rounded bg-[color:var(--accent-soft)] px-2 py-1 text-[11px] font-medium text-[color:var(--accent)]"
                     >
                       <Icon icon={copied ? 'solar:check-circle-bold' : 'solar:copy-bold-duotone'} width={13} />
                       {copied ? 'Copied' : 'Copy'}
@@ -305,7 +305,7 @@ export function ConnectModal({ isOpen, onClose }: ConnectModalProps) {
                       className="button-secondary flex items-center justify-center gap-1.5 py-2 text-xs font-semibold"
                     >
                       <Icon icon="solar:download-bold-duotone" width={14} />
-                      Save QR Image
+                      Save QR image
                     </a>
                     <Link
                       href="/links"

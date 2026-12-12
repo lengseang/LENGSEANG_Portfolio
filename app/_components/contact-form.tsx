@@ -30,7 +30,7 @@ export function ContactForm({ email }: ContactFormProps) {
         <label htmlFor="name" className="text-sm font-medium text-[color:var(--text-soft)]">
           Your name
         </label>
-        <input id="name" name="name" type="text" required placeholder="How should I address you?" className="field" />
+        <input id="name" name="name" type="text" required placeholder="Your full name" className="field" />
       </div>
 
       <div className="space-y-2">
@@ -42,14 +42,14 @@ export function ContactForm({ email }: ContactFormProps) {
 
       <div className="space-y-2">
         <label htmlFor="message" className="text-sm font-medium text-[color:var(--text-soft)]">
-          Project brief
+          Message
         </label>
         <textarea
           id="message"
           name="message"
           required
           rows={6}
-          placeholder="Tell me about the website, redesign, or product you want to build."
+          placeholder="What would you like to talk about?"
           className="field min-h-40 resize-none"
         />
       </div>
@@ -61,7 +61,7 @@ export function ContactForm({ email }: ContactFormProps) {
       <p className="text-sm text-[color:var(--text-muted)]">
         {state === 'ready'
           ? 'Your email app should open with the message prefilled.'
-          : 'Submitting opens your default email app with the message already prepared.'}
+          : 'This opens your email app with the message filled in.'}
       </p>
     </form>
   );
