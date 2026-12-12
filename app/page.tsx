@@ -16,7 +16,8 @@ type Project = {
   kind: string;
   summary: string;
   stack: string[];
-  image: string;
+  image?: string;
+  icon?: string;
   href?: string;
   linkLabel?: string;
 };
@@ -25,8 +26,8 @@ const featured: Project = {
   title: 'Deffier',
   kind: 'Desktop app for Windows · deffier.com',
   summary:
-    'A workspace for running AI coding agents side by side: Claude Code, Codex, Gemini CLI and Antigravity, each in its own git worktree and branch. Agents post progress to a shared room, a verify step checks the diff and tests against the goal, and you review and merge. You can follow along from your phone over your own Tailscale network.',
-  stack: ['Rust', 'Git worktrees', 'Windows', 'Astro (site)'],
+    'A desktop workspace for running and coordinating several AI coding agents at once (Claude Code, Codex, Gemini CLI and Antigravity), each in its own git worktree. Agents post progress to a shared room, a verify step checks the diff and tests against the goal, and you review and merge. Built in Rust with a focus on developer experience and a very small footprint.',
+  stack: ['Rust', 'TUI', 'Git worktrees', 'Windows'],
   image: '/portfolio/deffier.png',
   href: 'https://deffier.com/',
   linkLabel: 'deffier.com',
@@ -35,9 +36,9 @@ const featured: Project = {
 const projects: Project[] = [
   {
     title: 'TheCoAuthor',
-    kind: 'Publishing platform · Phnom Penh',
+    kind: 'Publishing platform · Tech lead',
     summary:
-      'An open platform where anyone can write and share stories in English and Khmer, from explainers on Cambodian law and business to history, travel and personal stories. I built it end to end: the rich-text editor with auto-saved drafts, author pages, topics, sign-in with role-based access, and paid writer plans.',
+      'An open platform where anyone can write and share stories in English and Khmer, from explainers on Cambodian law and business to history, travel and personal stories. As tech lead I architected, deployed and maintain it end to end: the rich-text editor with auto-saved drafts, author pages, sign-in with role-based access, paid writer plans, database design, SEO and the live servers.',
     stack: ['Next.js', 'NestJS', 'PostgreSQL', 'JWT'],
     image: '/portfolio/thecoauthor.png',
     href: 'https://thecoauthor.com/',
@@ -47,8 +48,8 @@ const projects: Project[] = [
     title: 'Heng Heng Angkor Bridal',
     kind: 'Business website · Siem Reap',
     summary:
-      'Website for a bridal studio in Siem Reap: pre-wedding photo shoots at Angkor, full wedding packages and a dress gallery, in Khmer, English and French, with a way to book a meeting with the owner.',
-    stack: ['Next.js', 'Vercel', 'Khmer / EN / FR'],
+      'Website for a local bridal studio in Siem Reap: pre-wedding photo shoots at Angkor, wedding packages and a dress gallery, in Khmer, English and French. I focused on the visual design and user experience, optimised it for search, and set up Google Search Console for the business.',
+    stack: ['Next.js', 'SEO', 'Google Search Console', 'Khmer / EN / FR'],
     image: '/portfolio/hengheng-angkor.png',
     href: 'https://www.henghengangkor.com/',
     linkLabel: 'henghengangkor.com',
@@ -67,7 +68,7 @@ const projects: Project[] = [
     title: 'BS Express Driver App',
     kind: 'Logistics · BS Express Cambodia',
     summary:
-      'Driver app for parcel delivery covering Branch-to-Branch, Branch-to-Customer and Customer-to-Branch flows, with push notifications and status updates shared across the dashboard, driver and customer apps.',
+      'React Native driver app for parcel delivery covering Branch-to-Branch, Branch-to-Customer and Customer-to-Branch flows. I redesigned the UI and structured the push notifications and status updates shared across the dashboard, driver and customer apps.',
     stack: ['React Native', 'UI design', 'Push notifications'],
     image: '/portfolio/bs-express-thumb.jpg',
   },
@@ -80,6 +81,16 @@ const projects: Project[] = [
     href: 'https://reedar.vercel.app/',
     linkLabel: 'reedar.vercel.app',
   },
+  {
+    title: 'Alauna',
+    kind: 'Open-source Android app',
+    summary:
+      'A privacy-first AI companion app that runs 100% on the phone, with real-time chat and voice and no cloud costs.',
+    stack: ['React Native', 'Android', 'On-device AI'],
+    icon: 'solar:smartphone-linear',
+    href: 'https://github.com/lengseang/alauna',
+    linkLabel: 'GitHub',
+  },
 ];
 
 const skills = [
@@ -88,7 +99,9 @@ const skills = [
   { group: 'Back end', items: 'NestJS, Express, REST APIs, JWT and role-based access' },
   { group: 'Mobile', items: 'React Native' },
   { group: 'Databases', items: 'PostgreSQL, MySQL, SQL' },
-  { group: 'Cloud & tools', items: 'Vercel, Firebase, DigitalOcean, AWS, Git, GitHub, Figma' },
+  { group: 'Cloud', items: 'Vercel, Firebase, DigitalOcean, AWS' },
+  { group: 'Quality & ops', items: 'SonarQube, Sentry, Snyk, Docker, Postman, Playwright, PostHog' },
+  { group: 'Design & collaboration', items: 'Figma, Canva, Stitch, Git, GitHub' },
 ];
 
 const sections = navItems.filter((item) => item.href !== '/#home');
@@ -155,8 +168,8 @@ export default function Home() {
             </p>
           </div>
           <p className="max-w-sm leading-relaxed text-[color:var(--text-soft)]">
-            I build web products end to end, from the interface to the API and database. Currently building Deffier, a
-            desktop workspace for AI coding agents.
+            I build web products end to end, from the interface to the API and database. Tech lead at TheCoAuthor, and
+            building Deffier, a desktop workspace for AI coding agents.
           </p>
         </div>
 
@@ -220,9 +233,9 @@ export default function Home() {
           <div className="space-y-4 leading-relaxed text-[color:var(--text-soft)]">
             <p>{personalInfo.shortBio}</p>
             <p>
-              I&apos;m in my final year of a Bachelor of Computer Science at the Royal University of Phnom Penh.
-              I&apos;ve worked as a full-stack developer at Prestige Alliance and on the driver app at BS Express
-              Cambodia, and I build and run my own products on the side.
+              I&apos;m in my final year of a Bachelor of Computer Science at the Royal University of Phnom Penh. Before
+              TheCoAuthor I was a full-stack developer at Prestige Alliance and worked on the driver app at BS Express
+              Cambodia.
             </p>
             <p>{personalInfo.availability}.</p>
           </div>
@@ -259,7 +272,7 @@ export default function Home() {
           <article className="panel mb-8 overflow-hidden">
             <div className="relative aspect-[16/9] border-b border-[color:var(--border-soft)]">
               <Image
-                src={featured.image}
+                src={featured.image ?? ''}
                 alt={`${featured.title} website`}
                 fill
                 sizes="(min-width: 1024px) 700px, 100vw"
@@ -284,14 +297,22 @@ export default function Home() {
                 key={project.title}
                 className="grid gap-4 border-t border-[color:var(--border-soft)] pt-8 sm:grid-cols-[200px_1fr] sm:gap-6"
               >
-                <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-[color:var(--border-soft)]">
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} screenshot`}
-                    fill
-                    sizes="(min-width: 640px) 200px, 100vw"
-                    className="object-cover object-top"
-                  />
+                <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-lg border border-[color:var(--border-soft)] bg-[color:var(--accent-soft)]">
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} screenshot`}
+                      fill
+                      sizes="(min-width: 640px) 200px, 100vw"
+                      className="object-cover object-top"
+                    />
+                  ) : (
+                    <Icon
+                      icon={project.icon ?? 'solar:code-linear'}
+                      width={36}
+                      className="text-[color:var(--accent)]"
+                    />
+                  )}
                 </div>
                 <div className="space-y-2">
                   <div>

@@ -118,7 +118,7 @@ export const personalInfo = {
   telegram: 'https://t.me/LegendOfLeng',
   resumeUrl: '/Khem_Seangleng_CV.pdf',
   shortBio:
-    "I'm Leng, a full-stack developer interested in both front-end design and back-end system design. I work mainly with Vue, React, and modern JavaScript to build clean, responsive, and user-friendly interfaces, and I enjoy learning new tools, improving code quality, and working with a team to build practical web products.",
+    "I'm Leng, a full-stack developer with production experience building secure admin systems with role-based access. I work with Next.js, Nuxt, React and NestJS, with a focus on clean architecture, access control and API design. I took the NeuralShield IVS front end from prototype to launch, and I built and maintain TheCoAuthor.com end to end.",
   longBio:
     'Full-stack systems developer specializing in multi-role RBAC architectures, low-latency publishing engines, and clean backend APIs with Next.js 16, NestJS, and PostgreSQL.',
   professionalSummary: [
@@ -142,7 +142,7 @@ export const personalInfo = {
     certification: 'AIGP — Artificial Intelligence Governance Professional',
     email: 'kimsereyvuth@gmail.com',
   },
-  availability: 'Open to full-time opportunities, freelance projects, and technical collaborations',
+  availability: 'Looking for a front-end or back-end developer role',
   resumeHref: 'mailto:khemseangleng@gmail.com?subject=Resume%20Request',
   cvHeadline:
     'Full-Stack Developer proficient in React, Vue, Next.js, NestJS, and system design, with production experience in AI analysis platforms, logistics systems, and SaaS marketplaces.',
@@ -632,6 +632,16 @@ export const socialLinks: SocialLink[] = [
 
 export const experience: TimelineItem[] = [
   {
+    period: 'Jul 2026 – Present',
+    title: 'Tech Lead',
+    organization: 'TheCoAuthor.com',
+    description: 'Lead development of TheCoAuthor, an English and Khmer publishing platform.',
+    points: [
+      'Architected, deployed and maintain thecoauthor.com end to end: full-stack development, database design, SEO and live server operations.',
+    ],
+    skillsAcquired: ['Next.js', 'NestJS', 'PostgreSQL', 'SEO'],
+  },
+  {
     period: 'Nov 2025 – May 2026',
     title: 'Full-Stack Developer',
     organization: 'Prestige Alliance Co., Ltd.',
@@ -652,7 +662,7 @@ export const experience: TimelineItem[] = [
     description: 'Engineered operational workflows and interfaces for logistics management and driver applications.',
     points: [
       'BS Express Driver App: worked on multi-role delivery workflows: Branch-to-Branch, Branch-to-Customer, and Customer-to-Branch.',
-      'Designed the UI and structured push notifications and real-time status updates across the dashboard, driver app, and customer app.',
+      'Redesigned the React Native driver app UI and structured push notifications and real-time status updates across the dashboard, driver app and customer app.',
     ],
     skillsAcquired: ['Workflow Architecture', 'Push Notifications', 'Real-time Handoffs', 'Mobile UI Design'],
     projects: ['bs-express'],
