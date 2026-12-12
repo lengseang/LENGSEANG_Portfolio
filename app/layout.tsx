@@ -1,20 +1,6 @@
 import type { Metadata } from 'next';
-import { JetBrains_Mono, Manrope } from 'next/font/google';
 
 import './globals.css';
-
-// Body and headings: Manrope; labels and code: JetBrains Mono
-const sans = Manrope({
-  variable: '--font-manrope',
-  subsets: ['latin'],
-  display: 'swap',
-});
-
-const mono = JetBrains_Mono({
-  variable: '--font-jetbrains',
-  subsets: ['latin'],
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.lengseang.dev'),
@@ -40,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} scroll-smooth`} suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script
@@ -49,7 +35,7 @@ export default function RootLayout({
               (function() {
                 try {
                   var t = localStorage.getItem('theme');
-                  var isLight = t === 'light' || (!t && matchMedia('(prefers-color-scheme: light)').matches);
+                  var isLight = t !== 'dark';
                   if (isLight) {
                     document.documentElement.classList.add('light');
                     document.documentElement.classList.remove('dark');
